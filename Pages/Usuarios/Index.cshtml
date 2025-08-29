@@ -1,0 +1,87 @@
+@page
+@model bibliotecaa.Pages.Usuarios.IndexModel
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: #00b894; font-weight: bold; margin: 0;">
+        <i class="bi bi-person"></i> Gestión de Usuarios
+    </h1>
+    <a href="/Usuarios/Create" style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <i class="bi bi-plus-circle"></i> Nuevo Usuario
+    </a>
+</div>
+
+@if (Model.Usuarios.Any())
+{
+    <div style="border: none; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); overflow: hidden; background: white;">
+        <div style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 20px; border-radius: 20px 20px 0 0; font-weight: 700;">
+            <h5 style="margin: 0; color: white;">
+                <i class="bi bi-people"></i> Lista de Usuarios
+                <span style="background: white; color: #00b894; padding: 4px 8px; border-radius: 10px; margin-left: 10px; font-size: 0.8rem; font-weight: bold;">@Model.Usuarios.Count</span>
+            </h5>
+        </div>
+        <div style="padding: 0;">
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; background-color: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: none; margin-bottom: 0; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-person-fill"></i> Nombre
+                            </th>
+                            <th style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-geo-alt"></i> Dirección
+                            </th>
+                            <th style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-telephone"></i> Teléfono
+                            </th>
+                            <th style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: center;">
+                                <i class="bi bi-gear"></i> Acciones
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var usuario in Model.Usuarios)
+                    {
+                        <tr style="transition: all 0.3s ease; border-left: 4px solid transparent;" onmouseover="this.style.background='linear-gradient(135deg, #e8f5e8 0%, #d4edda 100%)'; this.style.transform='scale(1.01)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderLeft='4px solid #00b894';" onmouseout="this.style.background=''; this.style.transform=''; this.style.boxShadow=''; this.style.borderLeft='4px solid transparent';">
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333; font-weight: bold;">
+                                @usuario.Nombre
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333;">
+                                @usuario.Direccion
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333;">
+                                <span style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">@usuario.NumeroTelefono</span>
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333; text-align: center;">
+                                <div style="display: flex; gap: 5px; justify-content: center;">
+                                    <a href="/Usuarios/Edit/@usuario.Id" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 16px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; border: none;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';" title="Editar información del usuario">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <a href="/Usuarios/Delete/@usuario.Id" style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%); color: white; padding: 8px 16px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; border: none;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';" title="Eliminar usuario del sistema">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div style="text-align: center; padding: 3rem 0;">
+        <div style="border: none; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); overflow: hidden; background: white; padding: 2rem;">
+            <i class="bi bi-person" style="font-size: 4rem; color: #6c757d;"></i>
+            <h4 style="margin-top: 1rem; color: #6c757d;">No hay usuarios registrados</h4>
+            <p style="color: #6c757d;">Comienza agregando el primer usuario de la biblioteca</p>
+            <a href="/Usuarios/Create" style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: inline-block; margin-top: 1rem;">
+                <i class="bi bi-plus-circle"></i> Agregar Primer Usuario
+            </a>
+        </div>
+    </div>
+}

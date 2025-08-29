@@ -1,0 +1,67 @@
+@page "{id:int}"
+@model bibliotecaa.Pages.Usuarios.DeleteModel
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: #e17055; font-weight: bold; margin: 0;">
+        <i class="bi bi-trash"></i> Eliminar Usuario
+    </h1>
+    <a href="/Usuarios" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <i class="bi bi-arrow-left"></i> Volver a Usuarios
+    </a>
+</div>
+
+<div style="border: none; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); background: white; overflow: hidden;">
+    <div style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%); color: white; padding: 20px; text-align: center;">
+        <h4 style="margin: 0; font-weight: 600;">
+            <i class="bi bi-exclamation-triangle"></i> Confirmar Eliminación
+        </h4>
+    </div>
+    
+    <div style="padding: 30px; text-align: center;">
+        <div style="background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%); border: 2px solid #e17055; border-radius: 15px; padding: 20px; margin-bottom: 30px;">
+            <h5 style="color: #d63031; margin-bottom: 15px; font-weight: 600;">
+                <i class="bi bi-exclamation-circle"></i> ¡Atención!
+            </h5>
+            <p style="color: #2d3436; font-size: 16px; margin: 0;">
+                ¿Está seguro que desea eliminar al usuario <strong style="color: #d63031;">"@Model.Usuario.Nombre"</strong>?
+            </p>
+            <p style="color: #636e72; font-size: 14px; margin: 10px 0 0 0;">
+                Esta acción no se puede deshacer y eliminará permanentemente al usuario del sistema.
+            </p>
+        </div>
+        
+        <div style="background: #f8f9fa; border-radius: 15px; padding: 20px; margin-bottom: 30px; text-align: left;">
+            <h6 style="color: #2d3436; margin-bottom: 15px; font-weight: 600;">
+                <i class="bi bi-info-circle" style="color: #667eea;"></i> Información del Usuario:
+            </h6>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div>
+                    <strong style="color: #2d3436;">Nombre:</strong>
+                    <span style="color: #636e72;">@Model.Usuario.Nombre</span>
+                </div>
+                <div>
+                    <strong style="color: #2d3436;">Teléfono:</strong>
+                    <span style="color: #636e72;">@Model.Usuario.NumeroTelefono</span>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <strong style="color: #2d3436;">Dirección:</strong>
+                    <span style="color: #636e72;">@Model.Usuario.Direccion</span>
+                </div>
+            </div>
+        </div>
+        
+        <form method="post">
+            <div style="display: flex; justify-content: center; gap: 15px;">
+                <a href="/Usuarios" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+                <button type="submit" style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%); color: white; padding: 12px 24px; border-radius: 25px; border: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer;">
+                    <i class="bi bi-trash"></i> Confirmar Eliminación
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

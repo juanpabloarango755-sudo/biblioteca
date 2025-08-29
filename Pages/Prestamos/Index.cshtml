@@ -1,0 +1,147 @@
+@page
+@model bibliotecaa.Pages.Prestamos.IndexModel
+@{
+    ViewData["Title"] = "Gestión de Préstamos";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: #ffc107; font-weight: bold; margin: 0;">
+        <i class="bi bi-journal-arrow-up"></i> Gestión de Préstamos
+    </h1>
+    <a href="/Prestamos/Create" style="background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <i class="bi bi-plus-circle"></i> Nuevo Préstamo
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 15px 20px; border-radius: 15px; margin-bottom: 2rem; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (Model.Prestamos.Any())
+{
+    <div style="border: none; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); overflow: hidden; background: white;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 20px 20px 0 0; font-weight: 700;">
+            <h5 style="margin: 0; color: white;">
+                <i class="bi bi-list-check"></i> Registro de Préstamos
+                <span style="background: #2d3436; color: white; padding: 4px 8px; border-radius: 10px; margin-left: 10px; font-size: 0.8rem;">@Model.Prestamos.Count</span>
+            </h5>
+        </div>
+        <div style="padding: 0;">
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; background-color: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: none; margin-bottom: 0; border-collapse: collapse;">
+                    <thead>
+                        <tr>
+                            <th style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-book"></i> Libro
+                            </th>
+                            <th style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-person"></i> Usuario
+                            </th>
+                            <th style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-calendar-date"></i> Fecha Inicio
+                            </th>
+                            <th style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-calendar-check"></i> Fecha Fin
+                            </th>
+                            <th style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: left;">
+                                <i class="bi bi-info-circle"></i> Estado
+                            </th>
+                            <th style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 20px 15px; font-size: 0.9rem; text-align: center;">
+                                <i class="bi bi-gear"></i> Acciones
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var prestamo in Model.Prestamos)
+                    {
+                        <tr style="transition: all 0.3s ease; border-left: 4px solid transparent;" onmouseover="this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'; this.style.transform='scale(1.01)'; this.style.boxShadow='0 5px 15px rgba(0,0,0,0.1)'; this.style.borderLeft='4px solid #667eea';" onmouseout="this.style.background=''; this.style.transform=''; this.style.boxShadow=''; this.style.borderLeft='4px solid transparent';">
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333; font-weight: bold;">
+                                <i class="bi bi-journal-text" style="color: #667eea;"></i> @prestamo.Libro?.Titulo
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333;">
+                                <i class="bi bi-person-circle" style="color: #17a2b8;"></i> @prestamo.Usuario?.Nombre
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333;">
+                                <span style="background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">@prestamo.FechaInicio.ToShortDateString()</span>
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333;">
+                                @if (prestamo.FechaFin.HasValue)
+                                {
+                                    <span style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">@prestamo.FechaFin.Value.ToShortDateString()</span>
+                                }
+                                else
+                                {
+                                    <span style="background: linear-gradient(135deg, #636e72 0%, #2d3436 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Pendiente</span>
+                                }
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333;">
+                                @if (prestamo.FechaFin.HasValue)
+                                {
+                                    <span style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">
+                                        <i class="bi bi-check-circle"></i> Devuelto
+                                    </span>
+                                }
+                                else
+                                {
+                                    @if (prestamo.FechaInicio.AddDays(14) < DateTime.Now)
+                                    {
+                                        <span style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">
+                                            <i class="bi bi-exclamation-triangle"></i> Vencido
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span style="background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); color: white; padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">
+                                            <i class="bi bi-clock"></i> Activo
+                                        </span>
+                                    }
+                                }
+                            </td>
+                            <td style="padding: 15px; vertical-align: middle; border-top: 1px solid #e9ecef; font-size: 0.95rem; background-color: transparent; color: #333; text-align: center;">
+                                <div style="display: flex; gap: 5px; justify-content: center;">
+                                    <a href="/Prestamos/Edit/@prestamo.Id" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 8px 16px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; border: none;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';" title="Editar información del préstamo">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    @if (!prestamo.FechaFin.HasValue)
+                                    {
+                                        <button onclick="devolverLibro(@prestamo.Id)" style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 8px 16px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; border: none; cursor: pointer;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';" title="Marcar libro como devuelto al sistema">
+                                            <i class="bi bi-check-square"></i>
+                                        </button>
+                                    }
+                                    <a href="/Prestamos/Delete/@prestamo.Id" style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%); color: white; padding: 8px 16px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; margin: 3px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.85rem; border: none;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)';" onmouseout="this.style.transform=''; this.style.boxShadow='';" title="Eliminar préstamo del sistema">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div style="text-align: center; padding: 3rem 0;">
+        <div style="border: none; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); overflow: hidden; background: white; padding: 2rem;">
+            <i class="bi bi-journal-arrow-up" style="font-size: 4rem; color: #6c757d;"></i>
+            <h4 style="margin-top: 1rem; color: #6c757d;">No hay préstamos registrados</h4>
+            <p style="color: #6c757d;">Comienza registrando el primer préstamo de libros</p>
+            <a href="/Prestamos/Create" style="background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); display: inline-block; margin-top: 1rem;">
+                <i class="bi bi-plus-circle"></i> Crear Primer Préstamo
+            </a>
+        </div>
+    </div>
+}
+
+<script>
+    function devolverLibro(prestamoId) {
+        if (confirm('¿Está seguro de marcar este libro como devuelto?')) {
+            window.location.href = '/Prestamos/Edit/' + prestamoId;
+        }
+    }
+</script>

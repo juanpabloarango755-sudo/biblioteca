@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Bienvenido a la Biblioteca";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <h1 class="display-3 fw-bold text-primary mb-4">
+                <i class="bi bi-book-half"></i> Bienvenido al Sistema de Gestión de Biblioteca
+            </h1>
+            <p class="lead mb-5">Administra libros, usuarios y préstamos de manera fácil y rápida.</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <div class="card-body">
+                            <i class="bi bi-book text-primary" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">Libros</h5>
+                            <p class="card-text">Gestiona el catálogo de libros disponibles en la biblioteca.</p>
+                            <a href="/Libros" class="btn btn-primary w-100">
+                                <i class="bi bi-arrow-right"></i> Ir a Libros
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <div class="card-body">
+                            <i class="bi bi-person text-success" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">Usuarios</h5>
+                            <p class="card-text">Registra y administra los usuarios de la biblioteca.</p>
+                            <a href="/Usuarios" class="btn btn-success w-100">
+                                <i class="bi bi-arrow-right"></i> Ir a Usuarios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-lg border-0">
+                        <div class="card-body">
+                            <i class="bi bi-journal-arrow-up text-warning" style="font-size: 3rem;"></i>
+                            <h5 class="card-title mt-3">Préstamos</h5>
+                            <p class="card-text">Controla los préstamos y devoluciones de libros.</p>
+                            <a href="/Prestamos" class="btn btn-warning w-100">
+                                <i class="bi bi-arrow-right"></i> Ir a Préstamos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-5 justify-content-center">
+        <div class="col-lg-8">
+            <div class="alert alert-info shadow-sm">
+                <h5 class="mb-3"><i class="bi bi-info-circle"></i> ¿Qué puedes hacer aquí?</h5>
+                <ul class="list-unstyled mb-0">
+                    <li><i class="bi bi-dot"></i> Registrar y consultar libros</li>
+                    <li><i class="bi bi-dot"></i> Administrar usuarios</li>
+                    <li><i class="bi bi-dot"></i> Gestionar préstamos y devoluciones</li>
+                    <li><i class="bi bi-dot"></i> Visualizar información de la biblioteca</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

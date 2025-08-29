@@ -1,0 +1,525 @@
+/* ============================================================================
+   SISTEMA DE GESTIÓN DE BIBLIOTECA - ESTILOS PRINCIPALES
+   ============================================================================
+   Este archivo contiene todos los estilos personalizados para la aplicación
+   de gestión de biblioteca, incluyendo tablas, botones, cards y efectos visuales
+   ============================================================================ */
+
+/* ============================================================================
+   CONFIGURACIÓN BÁSICA Y RESPONSIVE
+   ============================================================================ */
+
+/* Configuración del tamaño de fuente base */
+html {
+  font-size: 14px; /* Tamaño base para dispositivos móviles */
+}
+
+/* Ajuste de tamaño de fuente para tablets y desktop */
+@media (min-width: 768px) {
+  html {
+    font-size: 16px; /* Tamaño base para pantallas más grandes */
+  }
+}
+
+/* Configuración de focus para elementos interactivos */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb; /* Efecto de focus azul */
+}
+
+/* Configuración del documento HTML */
+html {
+  position: relative;
+  min-height: 100%; /* Asegura que el HTML ocupe al menos toda la altura de la ventana */
+}
+
+/* Configuración del cuerpo de la página */
+body {
+  margin-bottom: 60px; /* Espacio para el footer */
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); /* Fondo con gradiente suave */
+  min-height: 100vh; /* Altura mínima de toda la ventana */
+}
+
+/* ============================================================================
+   ESTILOS PARA TABLAS - DISEÑO MODERNO Y ATRACTIVO
+   ============================================================================ */
+
+/* Contenedor principal de la tabla */
+.table {
+    background-color: white !important; /* Fondo blanco para la tabla */
+    border-radius: 15px !important; /* Bordes redondeados */
+    overflow: hidden !important; /* Oculta contenido que se salga de los bordes */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important; /* Sombra profunda */
+    border: none !important; /* Sin bordes por defecto */
+    margin-bottom: 0 !important; /* Sin margen inferior */
+    width: 100% !important; /* Ancho completo */
+    border-collapse: collapse !important; /* Colapso de bordes */
+}
+
+/* Encabezados de la tabla */
+.table thead th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; /* Gradiente púrpura-azul */
+    color: white !important; /* Texto blanco */
+    border: none !important; /* Sin bordes */
+    font-weight: 600 !important; /* Texto semi-negrita */
+    text-transform: uppercase !important; /* Texto en mayúsculas */
+    letter-spacing: 1px !important; /* Espaciado entre letras */
+    padding: 20px 15px !important; /* Padding interno */
+    font-size: 0.9rem !important; /* Tamaño de fuente */
+    position: relative !important; /* Posicionamiento relativo */
+    text-align: left !important; /* Alineación de texto */
+}
+
+/* Bordes redondeados en las esquinas superiores */
+.table thead th:first-child {
+    border-top-left-radius: 15px; /* Esquina superior izquierda redondeada */
+}
+
+.table thead th:last-child {
+    border-top-right-radius: 15px; /* Esquina superior derecha redondeada */
+}
+
+/* Iconos en los encabezados */
+.table thead th i {
+    margin-right: 8px; /* Espacio a la derecha del icono */
+    font-size: 1.1rem; /* Tamaño del icono */
+}
+
+/* Filas alternadas de la tabla */
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: #f8f9fa; /* Fondo gris claro para filas impares */
+}
+
+.table-striped > tbody > tr:nth-of-type(even) {
+    background-color: white; /* Fondo blanco para filas pares */
+}
+
+/* Efecto hover en las filas de la tabla */
+.table-striped > tbody > tr:hover {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); /* Gradiente azul claro al hacer hover */
+    transform: scale(1.01); /* Ligero aumento de tamaño */
+    transition: all 0.3s ease; /* Transición suave */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra al hacer hover */
+}
+
+/* Celdas de la tabla */
+.table td {
+    padding: 15px !important; /* Padding interno */
+    vertical-align: middle !important; /* Alineación vertical centrada */
+    border-top: 1px solid #e9ecef !important; /* Borde superior sutil */
+    font-size: 0.95rem !important; /* Tamaño de fuente */
+    background-color: transparent !important; /* Fondo transparente */
+    color: #333 !important; /* Color de texto oscuro */
+}
+
+/* Filas de la tabla */
+.table tbody tr {
+    transition: all 0.3s ease; /* Transición suave para todos los cambios */
+    border-left: 4px solid transparent; /* Borde izquierdo transparente */
+}
+
+/* Efecto de borde izquierdo al hacer hover */
+.table tbody tr:hover {
+    border-left: 4px solid #667eea; /* Borde izquierdo azul al hacer hover */
+}
+
+/* ============================================================================
+   CONTENEDOR DE TABLA RESPONSIVA
+   ============================================================================ */
+
+/* Contenedor responsivo de tabla */
+.table-responsive {
+    border: none !important; /* Sin bordes */
+    border-radius: 15px !important; /* Bordes redondeados */
+    overflow: hidden !important; /* Oculta contenido que se salga */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important; /* Sombra profunda */
+    background-color: white !important; /* Fondo blanco */
+}
+
+/* ============================================================================
+   BADGES - ETIQUETAS COLORIDAS PARA INFORMACIÓN
+   ============================================================================ */
+
+/* Estilo base para todos los badges */
+.badge {
+    padding: 8px 12px; /* Padding interno */
+    font-size: 0.8rem; /* Tamaño de fuente pequeño */
+    font-weight: 500; /* Peso de fuente medio */
+    border-radius: 20px; /* Bordes muy redondeados */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    letter-spacing: 0.5px; /* Espaciado entre letras */
+}
+
+/* Badge de información (azul) */
+.badge.bg-info {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%) !important;
+    color: white !important;
+}
+
+/* Badge de éxito (verde) */
+.badge.bg-success {
+    background: linear-gradient(135deg, #00b894 0%, #00a085 100%) !important;
+    color: white !important;
+}
+
+/* Badge de advertencia (naranja) */
+.badge.bg-warning {
+    background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%) !important;
+    color: white !important;
+}
+
+/* Badge de peligro (rojo) */
+.badge.bg-danger {
+    background: linear-gradient(135deg, #e17055 0%, #d63031 100%) !important;
+    color: white !important;
+}
+
+/* Badge secundario (gris) */
+.badge.bg-secondary {
+    background: linear-gradient(135deg, #636e72 0%, #2d3436 100%) !important;
+    color: white !important;
+}
+
+/* ============================================================================
+   BOTONES - DISEÑO MODERNO CON EFECTOS
+   ============================================================================ */
+
+/* Estilo base para todos los botones */
+.btn {
+    border-radius: 25px; /* Bordes muy redondeados */
+    font-weight: 600; /* Texto semi-negrita */
+    transition: all 0.3s ease; /* Transición suave */
+    margin: 3px; /* Margen entre botones */
+    padding: 8px 16px; /* Padding interno */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    letter-spacing: 0.5px; /* Espaciado entre letras */
+    font-size: 0.85rem; /* Tamaño de fuente */
+    border: none; /* Sin bordes */
+    position: relative; /* Posicionamiento relativo */
+    overflow: hidden; /* Oculta contenido que se salga */
+}
+
+/* Efecto de brillo que se desliza */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+/* Animación del efecto de brillo al hacer hover */
+.btn:hover::before {
+    left: 100%;
+}
+
+/* Efecto hover en botones */
+.btn:hover {
+    transform: translateY(-3px); /* Se eleva ligeramente */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); /* Sombra profunda */
+}
+
+/* Iconos dentro de botones */
+.btn i {
+    margin-right: 6px; /* Espacio a la derecha del icono */
+    font-size: 1rem; /* Tamaño del icono */
+}
+
+/* Botón primario (azul) */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+/* Botón de éxito (verde) */
+.btn-success {
+    background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+    color: white;
+}
+
+/* Botón de advertencia (naranja) */
+.btn-warning {
+    background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+    color: white;
+}
+
+/* Botón de peligro (rojo) */
+.btn-danger {
+    background: linear-gradient(135deg, #e17055 0%, #d63031 100%);
+    color: white;
+}
+
+/* Botón secundario (gris) */
+.btn-secondary {
+    background: linear-gradient(135deg, #636e72 0%, #2d3436 100%);
+    color: white;
+}
+
+/* Botones en grupos */
+.btn-group .btn {
+    border-radius: 20px; /* Bordes menos redondeados en grupos */
+    margin: 2px; /* Margen más pequeño */
+}
+
+/* ============================================================================
+   CARDS - TARJETAS CON EFECTOS DE ELEVACIÓN
+   ============================================================================ */
+
+/* Estilo base para todas las cards */
+.card {
+    border: none; /* Sin bordes */
+    border-radius: 20px; /* Bordes redondeados */
+    transition: all 0.3s ease; /* Transición suave */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08); /* Sombra sutil */
+    overflow: hidden; /* Oculta contenido que se salga */
+}
+
+/* Efecto hover en cards */
+.card:hover {
+    transform: translateY(-8px); /* Se eleva significativamente */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); /* Sombra más profunda */
+}
+
+/* Encabezado de las cards */
+.card-header {
+    border-radius: 20px 20px 0 0 !important; /* Bordes redondeados solo arriba */
+    font-weight: 700; /* Texto negrita */
+    padding: 20px; /* Padding interno */
+    border: none; /* Sin bordes */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradiente púrpura-azul */
+    color: white; /* Texto blanco */
+}
+
+/* Cuerpo de las cards */
+.card-body {
+    padding: 25px; /* Padding interno generoso */
+}
+
+/* ============================================================================
+   NAVBAR - BARRA DE NAVEGACIÓN MEJORADA
+   ============================================================================ */
+
+/* Barra de navegación principal */
+.navbar {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%) !important; /* Gradiente sutil */
+    border-radius: 0 0 20px 20px; /* Bordes redondeados abajo */
+    margin-bottom: 30px; /* Espacio inferior */
+}
+
+/* Logo de la marca */
+.navbar-brand img {
+    vertical-align: middle; /* Alineación vertical */
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1)); /* Sombra en el logo */
+    transition: transform 0.3s ease; /* Transición suave */
+}
+
+/* Efecto hover en el logo */
+.navbar-brand:hover img {
+    transform: scale(1.1); /* Se agranda ligeramente */
+}
+
+/* Enlaces de navegación */
+.nav-link {
+    font-weight: 600; /* Texto semi-negrita */
+    border-radius: 20px; /* Bordes redondeados */
+    margin: 0 5px; /* Margen horizontal */
+    transition: all 0.3s ease; /* Transición suave */
+}
+
+/* Efecto hover en enlaces de navegación */
+.nav-link:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Gradiente al hacer hover */
+    color: white !important; /* Texto blanco */
+    transform: translateY(-2px); /* Se eleva ligeramente */
+}
+
+/* ============================================================================
+   FOOTER - PIE DE PÁGINA MEJORADO
+   ============================================================================ */
+
+/* Pie de página */
+.footer {
+    background: linear-gradient(135deg, #2d3436 0%, #636e72 100%); /* Gradiente oscuro */
+    color: white; /* Texto blanco */
+    border-radius: 20px 20px 0 0; /* Bordes redondeados arriba */
+    margin-top: 50px; /* Espacio superior */
+}
+
+/* ============================================================================
+   ANIMACIONES - EFECTOS DE ENTRADA Y TRANSICIONES
+   ============================================================================ */
+
+/* Animación de aparición desde abajo */
+@keyframes fadeInUp {
+    from {
+        opacity: 0; /* Invisible */
+        transform: translateY(30px); /* Desplazado hacia abajo */
+    }
+    to {
+        opacity: 1; /* Visible */
+        transform: translateY(0); /* Posición normal */
+    }
+}
+
+/* Animación de deslizamiento desde la izquierda */
+@keyframes slideInLeft {
+    from {
+        opacity: 0; /* Invisible */
+        transform: translateX(-30px); /* Desplazado hacia la izquierda */
+    }
+    to {
+        opacity: 1; /* Visible */
+        transform: translateX(0); /* Posición normal */
+    }
+}
+
+/* Aplicar animación al contenedor principal */
+.container > main {
+    animation: fadeInUp 0.8s ease-out; /* Animación de aparición */
+}
+
+/* Aplicar animación a las cards */
+.card {
+    animation: slideInLeft 0.6s ease-out; /* Animación de deslizamiento */
+}
+
+/* ============================================================================
+   FORMULARIOS - CAMPOS DE ENTRADA MEJORADOS
+   ============================================================================ */
+
+/* Campos de texto */
+.form-control {
+    border-radius: 15px; /* Bordes redondeados */
+    border: 2px solid #e9ecef; /* Borde sutil */
+    transition: all 0.3s ease; /* Transición suave */
+    padding: 12px 15px; /* Padding interno */
+    font-size: 1rem; /* Tamaño de fuente */
+}
+
+/* Efecto focus en campos de texto */
+.form-control:focus {
+    border-color: #667eea; /* Borde azul al hacer focus */
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25); /* Sombra azul */
+    transform: scale(1.02); /* Ligero aumento de tamaño */
+}
+
+/* Campos de selección */
+.form-select {
+    border-radius: 15px; /* Bordes redondeados */
+    border: 2px solid #e9ecef; /* Borde sutil */
+    transition: all 0.3s ease; /* Transición suave */
+    padding: 12px 15px; /* Padding interno */
+}
+
+/* Efecto focus en campos de selección */
+.form-select:focus {
+    border-color: #667eea; /* Borde azul al hacer focus */
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25); /* Sombra azul */
+}
+
+/* Etiquetas de formulario */
+.form-label {
+    font-weight: 700; /* Texto negrita */
+    color: #2d3436; /* Color oscuro */
+    margin-bottom: 10px; /* Espacio inferior */
+    font-size: 1rem; /* Tamaño de fuente */
+}
+
+/* ============================================================================
+   ALERTAS - MENSAJES DE NOTIFICACIÓN MEJORADOS
+   ============================================================================ */
+
+/* Estilo base para todas las alertas */
+.alert {
+    border-radius: 15px; /* Bordes redondeados */
+    border: none; /* Sin bordes */
+    padding: 15px 20px; /* Padding interno */
+    font-weight: 600; /* Texto semi-negrita */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+/* Alerta de éxito */
+.alert-success {
+    background: linear-gradient(135deg, #00b894 0%, #00a085 100%);
+    color: white;
+}
+
+/* Alerta de advertencia */
+.alert-warning {
+    background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%);
+    color: white;
+}
+
+/* Alerta de peligro */
+.alert-danger {
+    background: linear-gradient(135deg, #e17055 0%, #d63031 100%);
+    color: white;
+}
+
+/* ============================================================================
+   RESPONSIVE - ADAPTACIÓN PARA DISPOSITIVOS MÓVILES
+   ============================================================================ */
+
+/* Ajustes para pantallas pequeñas (móviles y tablets) */
+@media (max-width: 768px) {
+    /* Tablas responsivas */
+    .table-responsive {
+        border: none !important; /* Sin bordes */
+        border-radius: 15px !important; /* Bordes redondeados */
+        overflow: hidden !important; /* Oculta contenido que se salga */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important; /* Sombra profunda */
+    }
+    
+    /* Botones en móviles */
+    .btn {
+        margin-bottom: 5px; /* Espacio inferior */
+        width: 100%; /* Ancho completo */
+    }
+    
+    /* Grupos de botones en móviles */
+    .btn-group {
+        display: flex;
+        flex-direction: column; /* Apilados verticalmente */
+    }
+    
+    /* Cuerpo de cards en móviles */
+    .card-body {
+        padding: 15px; /* Padding reducido */
+    }
+    
+    /* Celdas de tabla en móviles */
+    .table td, .table th {
+        padding: 10px; /* Padding reducido */
+        font-size: 0.9rem; /* Tamaño de fuente reducido */
+    }
+}
+
+/* ============================================================================
+   EFECTOS ESPECIALES - DETALLES VISUALES ADICIONALES
+   ============================================================================ */
+
+/* Texto en negrita con sombra */
+.fw-bold {
+    color: #2d3436; /* Color oscuro */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+}
+
+/* Colores de texto personalizados */
+.text-primary {
+    color: #667eea !important; /* Azul principal */
+}
+
+.text-success {
+    color: #00b894 !important; /* Verde */
+}
+
+.text-warning {
+    color: #fdcb6e !important; /* Naranja */
+}
+
+.text-danger {
+    color: #e17055 !important; /* Rojo */
+}

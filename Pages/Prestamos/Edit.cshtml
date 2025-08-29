@@ -1,0 +1,138 @@
+@page "{id:int}"
+@model bibliotecaa.Pages.Prestamos.EditModel
+@{
+    ViewData["Title"] = "Editar Préstamo";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 15px 20px; border-radius: 15px; margin-bottom: 2rem; font-weight: 600; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <i class="bi bi-check-circle"></i> @TempData["SuccessMessage"]
+    </div>
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: #ffc107; font-weight: bold; margin: 0;">
+        <i class="bi bi-pencil"></i> Editar Préstamo
+    </h1>
+    <a href="/Prestamos" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <i class="bi bi-arrow-left"></i> Volver a Préstamos
+    </a>
+</div>
+
+<div style="border: none; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); background: white; overflow: hidden;">
+    <div style="background: linear-gradient(135deg, #ffc107 0%, #e17055 100%); color: white; padding: 20px; text-align: center;">
+        <h4 style="margin: 0; font-weight: 600;">
+            <i class="bi bi-journal-arrow-up"></i> Modificar Información del Préstamo
+        </h4>
+    </div>
+    
+    <div style="padding: 30px;">
+        <form method="post">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                        <i class="bi bi-book" style="color: #667eea;"></i> Seleccionar Libro
+                    </label>
+                    <select asp-for="Prestamo.LibroId" asp-items="Model.Libros" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: all 0.3s ease;">
+                        <option value="">📚 Seleccione un libro</option>
+                    </select>
+                    <span asp-validation-for="Prestamo.LibroId" style="color: #dc3545; font-size: 14px;"></span>
+                </div>
+                
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                        <i class="bi bi-person" style="color: #00b894;"></i> Seleccionar Usuario
+                    </label>
+                    <select asp-for="Prestamo.UsuarioId" asp-items="Model.Usuarios" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: all 0.3s ease;">
+                        <option value="">👤 Seleccione un usuario</option>
+                    </select>
+                    <span asp-validation-for="Prestamo.UsuarioId" style="color: #dc3545; font-size: 14px;"></span>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                        <i class="bi bi-calendar-date" style="color: #667eea;"></i> Fecha de Inicio
+                    </label>
+                    <input asp-for="Prestamo.FechaInicio" type="date" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: all 0.3s ease;" />
+                    <span asp-validation-for="Prestamo.FechaInicio" style="color: #dc3545; font-size: 14px;"></span>
+                </div>
+                
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">
+                        <i class="bi bi-calendar-check" style="color: #ffc107;"></i> Fecha de Devolución
+                    </label>
+                    <input asp-for="Prestamo.FechaFin" type="date" style="width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: all 0.3s ease;" />
+                    <small style="color: #6c757d; font-size: 14px; display: block; margin-top: 5px;">
+                        <i class="bi bi-info-circle"></i> Deje vacío si el libro aún no ha sido devuelto
+                    </small>
+                    <span asp-validation-for="Prestamo.FechaFin" style="color: #dc3545; font-size: 14px;"></span>
+                </div>
+            </div>
+            
+            <div style="display: flex; justify-content: flex-end; gap: 15px;">
+                <a href="/Prestamos" style="background: linear-gradient(135deg, #6c757d 0%, #495057 100%); color: white; padding: 12px 24px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+                <button type="submit" style="background: linear-gradient(135deg, #ffc107 0%, #e17055 100%); color: white; padding: 12px 24px; border-radius: 25px; border: none; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); cursor: pointer;">
+                    <i class="bi bi-save"></i> Guardar Cambios
+                </button>
+            </div>
+        </form>
+
+        <!-- Lista de préstamos existentes -->
+        <div style="margin-top: 40px;">
+            <h4 style="color: #667eea; font-weight: bold; margin-bottom: 20px;">
+                <i class="bi bi-list-check"></i> Préstamos existentes
+            </h4>
+            <table style="width: 100%; background-color: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: none; margin-bottom: 0; border-collapse: collapse;">
+                <thead>
+                    <tr>
+                        <th>Libro</th>
+                        <th>Usuario</th>
+                        <th>Fecha Inicio</th>
+                        <th>Fecha Fin</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var prestamo in Model.PrestamosExistentes)
+                    {
+                        <tr>
+                            <td>@prestamo.Libro?.Titulo</td>
+                            <td>@prestamo.Usuario?.Nombre</td>
+                            <td>@prestamo.FechaInicio.ToShortDateString()</td>
+                            <td>@(prestamo.FechaFin.HasValue ? prestamo.FechaFin.Value.ToShortDateString() : "Pendiente")</td>
+                            <td>
+                                @if (prestamo.FechaFin.HasValue)
+                                {
+                                    <span style="background: linear-gradient(135deg, #00b894 0%, #00a085 100%); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; font-weight: 500;">
+                                        <i class="bi bi-check-circle"></i> Devuelto
+                                    </span>
+                                }
+                                else if (prestamo.FechaInicio.AddDays(14) < DateTime.Now)
+                                {
+                                    <span style="background: linear-gradient(135deg, #e17055 0%, #d63031 100%); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; font-weight: 500;">
+                                        <i class="bi bi-exclamation-triangle"></i> Vencido
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span style="background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); color: white; padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; font-weight: 500;">
+                                        <i class="bi bi-clock"></i> Activo
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
